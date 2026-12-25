@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Pahuichi · Cotizador Oficial 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pahuichi-magenta: #B22284;
+      --pahuichi-magenta-dark: #8E1968;
+      --pahuichi-blue: #0A4D94;
+      --pahuichi-blue-dark: #07386E;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0f172a;
+    }
+    .font-logo {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .project-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+    }
+    .calc-btn {
+      transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .calc-btn:active {
+      transform: scale(0.95);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white relative selection:bg-[#B22284] selection:text-white">
+
+  <!-- MARCA DE AGUA FIJA Y CENTRADA EN EL FONDO -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden">
+    <svg viewBox="0 0 420 360" class="w-[340px] sm:w-[540px] md:w-[680px] h-auto opacity-[0.055]" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sol magenta detrás del techo -->
+      <circle cx="232" cy="72" r="34" fill="#B22284" />
+      <!-- Pino azul a la izquierda -->
+      <rect x="114" y="138" width="12" height="28" fill="#B22284" />
+      <path d="M120 44L92 92H106L84 128H100L76 154C96 150 108 147 120 147C132 147 144 150 164 154L140 128H156L134 92H148L120 44Z" fill="#0A4D94" />
+      <!-- Palmera rosada y azul a la derecha -->
+      <path d="M294 166C296 138 295 112 288 86L298 84C306 111 308 138 306 166H294Z" fill="#B22284" />
+      <path d="M292 84C276 74 263 81 256 93C268 88 279 88 288 92C276 96 268 106 265 118C275 109 284 103 292 100C296 110 303 118 313 123C311 111 306 101 299 95C310 96 319 102 325 111C323 97 315 88 302 85C312 79 320 71 323 61C311 65 301 72 295 81C291 71 284 63 274 59C279 69 285 77 292 84Z" fill="#0A4D94" />
+      <!-- Cabaña / Pahuichi central -->
+      <rect x="156" y="106" width="114" height="58" fill="#B22284" />
+      <rect x="195" y="122" width="36" height="42" fill="#0A4D94" />
+      <!-- Techo y columnas azul marino -->
+      <path d="M138 110L213 72L288 110" stroke="#0A4D94" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="154" y1="108" x2="154" y2="165" stroke="#0A4D94" stroke-width="4" />
+      <line x1="272" y1="108" x2="272" y2="165" stroke="#0A4D94" stroke-width="4" />
+      <line x1="138" y1="142" x2="195" y2="142" stroke="#0A4D94" stroke-width="3.5" />
+      <line x1="231" y1="142" x2="288" y2="142" stroke="#0A4D94" stroke-width="3.5" />
+      <line x1="138" y1="164" x2="288" y2="164" stroke="#0A4D94" stroke-width="4" />
+      <!-- Sendero azul marino -->
+      <path d="M196 167C186 177 148 183 144 196H294C282 184 236 178 228 167H196Z" fill="#0A4D94" />
+      <!-- Texto "El Pahuichi" -->
+      <text x="210" y="246" text-anchor="middle" fill="#B22284" font-family="Fredoka, Inter, sans-serif" font-weight="700" font-size="60" letter-spacing="-1">
+        El Pahuichi
+      </text>
+      <!-- Cinta inferior azul marino con bordes magenta y flecha blanca -->
+      <path d="M108 308C108 279 132 262 166 262H346C346 291 322 308 288 308H108Z" fill="#B22284" />
+      <path d="M124 308C124 281 146 264 178 264H332C332 291 310 308 278 308H124Z" fill="#0A4D94" />
+      <text x="224" y="284" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="16.5" letter-spacing="0.5">
+        LIDER
+      </text>
+      <text x="224" y="301" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="15.5" letter-spacing="0.4">
+        INDISCUTIBLE
+      </text>
+      <path d="M292 291C306 290 316 285 322 276" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M315 275L324 273L324 282" fill="#FFFFFF" />
+    </svg>
+  </div>
+
+  <!-- ENCABEZADO CON LOGO GRANDE OFICIAL DE EL PAHUICHI -->
+  <header class="relative z-10 bg-white border-b-2 border-[#0A4D94]/15 shadow-sm">
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#0A4D94] via-[#B22284] to-[#0A4D94]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      
+      <!-- LOGOTIPO GRANDE VECTORIAL FIEL AL OFICIAL -->
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div class="bg-white rounded-2xl px-3 py-1.5 border border-slate-100 shadow-sm shrink-0">
+          <svg viewBox="0 0 420 325" class="w-44 sm:w-52 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Oficial El Pahuichi Líder Indiscutible">
+            <!-- Sol magenta detrás del techo -->
+            <circle cx="232" cy="72" r="34" fill="#B22284" />
+            <!-- Pino azul a la izquierda -->
+            <rect x="114" y="138" width="12" height="28" fill="#B22284" />
+            <path d="M120 44L92 92H106L84 128H100L76 154C96 150 108 147 120 147C132 147 144 150 164 154L140 128H156L134 92H148L120 44Z" fill="#0A4D94" />
+            <!-- Palmera rosada y azul a la derecha -->
+            <path d="M294 166C296 138 295 112 288 86L298 84C306 111 308 138 306 166H294Z" fill="#B22284" />
+            <path d="M292 84C276 74 263 81 256 93C268 88 279 88 288 92C276 96 268 106 265 118C275 109 284 103 292 100C296 110 303 118 313 123C311 111 306 101 299 95C310 96 319 102 325 111C323 97 315 88 302 85C312 79 320 71 323 61C311 65 301 72 295 81C291 71 284 63 274 59C279 69 285 77 292 84Z" fill="#0A4D94" />
+            <!-- Cabaña / Pahuichi central -->
+            <rect x="156" y="106" width="114" height="58" fill="#B22284" />
+            <rect x="195" y="122" width="36" height="42" fill="#0A4D94" />
+            <!-- Techo y columnas azul marino -->
+            <path d="M138 110L213 72L288 110" stroke="#0A4D94" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="154" y1="108" x2="154" y2="165" stroke="#0A4D94" stroke-width="4" />
+            <line x1="272" y1="108" x2="272" y2="165" stroke="#0A4D94" stroke-width="4" />
+            <line x1="138" y1="142" x2="195" y2="142" stroke="#0A4D94" stroke-width="3.5" />
+            <line x1="231" y1="142" x2="288" y2="142" stroke="#0A4D94" stroke-width="3.5" />
+            <line x1="138" y1="164" x2="288" y2="164" stroke="#0A4D94" stroke-width="4" />
+            <!-- Sendero azul marino -->
+            <path d="M196 167C186 177 148 183 144 196H294C282 184 236 178 228 167H196Z" fill="#0A4D94" />
+            <!-- Texto "El Pahuichi" -->
+            <text x="210" y="246" text-anchor="middle" fill="#B22284" font-family="Fredoka, Inter, sans-serif" font-weight="700" font-size="60" letter-spacing="-1">
+              El Pahuichi
+            </text>
+            <!-- Cinta inferior azul marino con bordes magenta y flecha blanca -->
+            <path d="M108 308C108 279 132 262 166 262H346C346 291 322 308 288 308H108Z" fill="#B22284" />
+            <path d="M124 308C124 281 146 264 178 264H332C332 291 310 308 278 308H124Z" fill="#0A4D94" />
+            <text x="224" y="284" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="16.5" letter-spacing="0.5">
+              LIDER
+            </text>
+            <text x="224" y="301" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="15.5" letter-spacing="0.4">
+              INDISCUTIBLE
+            </text>
+            <path d="M292 291C306 290 316 285 322 276" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M315 275L324 273L324 282" fill="#FFFFFF" />
+          </svg>
+        </div>
+
+        <div class="text-center sm:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B22284]/10 border border-[#B22284]/25 text-[#B22284] text-xs font-extrabold uppercase tracking-wider">
+            Lista Oficial 2026 · Dólares ($ USD)
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0A4D94] tracking-tight mt-1.5">
+            Cotizador Comercial de Terrenos
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+            5 Urbanizaciones Oficiales · Precios al Contado y Financiamiento Directo
+          </p>
+        </div>
+      </div>
+
+      <!-- TARJETA DEL ASESOR -->
+      <div class="flex items-center gap-3 bg-gradient-to-r from-[#0A4D94] to-[#B22284] text-white px-4 py-3 rounded-2xl shadow-md self-center md:self-auto">
+        <div class="w-10 h-10 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-sm font-extrabold text-white">
+          HL
+        </div>
+        <div class="text-left">
+          <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold leading-none">Oficial de Ventas</p>
+          <p class="text-sm sm:text-base font-extrabold text-white leading-tight mt-1">Lic. Henry Lopez</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- PASO 1: SELECTOR GRANDE DE LOS 5 PROYECTOS -->
+    <section aria-label="Selección de Proyecto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0A4D94] flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-r from-[#B22284] to-[#0A4D94] text-white inline-flex items-center justify-center text-xs font-bold shadow-sm">1</span>
+          Seleccione el Proyecto Inmobiliario
+        </h2>
+        <span class="text-xs font-semibold text-[#B22284] hidden sm:inline">5 Proyectos Oficiales · Precios en USD</span>
+      </div>
+
+      <div id="project-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <!-- Renderizado dinámico de los 5 proyectos grandes -->
+      </div>
+    </section>
+
+    <!-- SUB-SELECTOR DE ETAPA (SOLO VISIBLE PARA LA NUEVA GRAN CIUDAD DEL URUBO) -->
+    <section id="stage-selector-bar" class="hidden bg-white/95 backdrop-blur-sm rounded-2xl border-2 border-[#B22284]/30 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-[#B22284] animate-pulse"></span>
+        <div>
+          <p class="text-sm font-extrabold text-[#0A4D94]">La Nueva Gran Ciudad del Urubó</p>
+          <p class="text-xs text-slate-600">Elige la etapa comercial para cargar su tabla oficial de precios</p>
+        </div>
+      </div>
+      <div class="inline-flex p-1.5 bg-slate-100 rounded-xl border border-[#0A4D94]/20 self-start sm:self-auto">
+        <button id="btn-etapa-1" type="button" onclick="selectUruboStage('etapa1')"
+          class="px-5 py-2.5 rounded-lg text-sm font-bold transition-all">
+          Etapa 1
+        </button>
+        <button id="btn-etapa-2" type="button" onclick="selectUruboStage('etapa2')"
+          class="px-5 py-2.5 rounded-lg text-sm font-bold transition-all">
+          Etapa 2
+        </button>
+      </div>
+    </section>
+
+    <!-- ÁREA DE TRABAJO DEL PROYECTO: COTIZADOR (IZQUIERDA) + CALCULADORA (DERECHA) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLUMNA PRINCIPAL DEL COTIZADOR (8 COLUMNAS EN DESKTOP) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- PASO 2: BOTONES DE CATEGORÍA + ÚNICO CAMPO EDITABLE DE M² Y PRECIO/M² AL LADO -->
+        <section class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm border-2 border-[#0A4D94]/15 p-5 sm:p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0A4D94] flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-r from-[#B22284] to-[#0A4D94] text-white inline-flex items-center justify-center text-xs font-bold shadow-sm">2</span>
+                Categoría y Superficie del Terreno
+              </h2>
+              <h3 id="active-project-heading" class="text-xl sm:text-2xl font-extrabold text-[#0A4D94] mt-1.5">
+                Cargando proyecto...
+              </h3>
+            </div>
+            <div id="discount-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#B22284]/10 border border-[#B22284]/30 text-[#B22284] text-xs font-extrabold self-start sm:self-center">
+              Descuento Contado: 50%
+            </div>
+          </div>
+
+          <!-- BOTONES DE CATEGORÍAS CON COLORES OFICIALES DEL EXCEL -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-sm font-extrabold text-[#0A4D94]">
+                Elija la Categoría (Colores Oficiales):
+              </label>
+              <span id="category-count-label" class="text-xs font-semibold text-[#B22284]"></span>
+            </div>
+            <div id="category-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              <!-- Botones generados dinámicamente con color exacto -->
+            </div>
+          </div>
+
+          <!-- FILA DE 3 COLUMNAS: 1) METROS CUADRADOS (EDITABLE) | 2) PRECIO POR M² (FIJO) | 3) TIPO DE CAMBIO (EDITABLE) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+            <!-- 1. Campo Editable: Metros Cuadrados -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-[#B22284]/40 shadow-sm flex flex-col justify-between">
+              <label for="input-sqm" class="text-xs font-extrabold uppercase tracking-wider text-[#B22284] mb-2 block">
+                Metros Cuadrados
+              </label>
+              <div class="relative flex items-center">
+                <input id="input-sqm" type="number" min="1" step="0.01" value="300"
+                  onwheel="this.blur()"
+                  oninput="handleSqmChange(this.value)"
+                  class="w-full bg-white border-2 border-[#B22284] focus:border-[#0A4D94] focus:ring-4 focus:ring-[#B22284]/15 rounded-xl px-4 py-3 text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums outline-none transition" />
+                <span class="absolute right-4 text-base font-extrabold text-[#B22284] pointer-events-none">m²</span>
+              </div>
+            </div>
+
+            <!-- 2. Cuadro Informativo Sin Editar: Precio por Metro Cuadrado -->
+            <div class="bg-gradient-to-br from-[#0A4D94]/5 to-[#B22284]/5 rounded-2xl p-4 border-2 border-[#0A4D94]/25 flex flex-col justify-between select-none">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#0A4D94] mb-2 block">
+                Precio por Metro Cuadrado
+              </span>
+              <div class="bg-white/95 border border-[#0A4D94]/20 rounded-xl px-4 py-2.5">
+                <div class="flex items-baseline justify-between">
+                  <span id="readonly-price-sqm" class="text-2xl sm:text-3xl font-extrabold text-[#0A4D94] tabular-nums">
+                    $42.89
+                  </span>
+                  <span class="text-xs font-bold text-slate-500">USD / m²</span>
+                </div>
+                <p id="readonly-price-sqm-bs" class="text-xs font-extrabold text-[#B22284] tabular-nums mt-0.5">
+                  Bs 514.68 / m²
+                </p>
+              </div>
+            </div>
+
+            <!-- 3. Campo Editable: Tipo de Cambio (Bs / USD) -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-[#0A4D94]/40 shadow-sm flex flex-col justify-between">
+              <label for="input-exchange-rate" class="text-xs font-extrabold uppercase tracking-wider text-[#0A4D94] mb-2 block">
+                Tipo de Cambio
+              </label>
+              <div class="relative flex items-center">
+                <span class="absolute left-4 text-base font-extrabold text-[#0A4D94] pointer-events-none">Bs</span>
+                <input id="input-exchange-rate" type="number" min="0.01" step="0.01" value="12"
+                  onwheel="this.blur()"
+                  oninput="handleExchangeRateChange(this.value)"
+                  class="w-full bg-white border-2 border-[#0A4D94] focus:border-[#B22284] focus:ring-4 focus:ring-[#0A4D94]/15 rounded-xl pl-11 pr-14 py-3 text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums outline-none transition" />
+                <span class="absolute right-3.5 text-xs font-extrabold text-slate-500 pointer-events-none">/ USD</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASO 3: BLOQUE DE 3 PRECIOS PRINCIPALES + PLANES A PLAZOS (DESDE 1 AÑO HASTA 10 AÑOS) -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0A4D94] flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gradient-to-r from-[#B22284] to-[#0A4D94] text-white inline-flex items-center justify-center text-xs font-bold shadow-sm">3</span>
+              Desglose Oficial de Precios y Plazos
+            </h2>
+            <span id="exchange-rate-badge" class="text-xs font-bold text-[#B22284]">Cotización en USD y Bs (TC: Bs 12.00)</span>
+          </div>
+
+          <!-- 3 COLUMNAS PRINCIPALES: 1) PRECIO EN LISTA | 2) PRECIO AL CONTADO (DESC. 50%) | 3) CUOTA INICIAL -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- 1. PRECIO EN LISTA -->
+            <div class="rounded-2xl border-2 border-[#0A4D94]/25 bg-white p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#0A4D94]/10 text-[#0A4D94] text-[11px] font-extrabold uppercase tracking-wide">
+                  1 · Precio en Lista
+                </span>
+                <p id="kpi-list-price" class="text-2xl sm:text-3xl font-extrabold text-[#0A4D94] tabular-nums mt-2.5">
+                  $12,867.00
+                </p>
+                <p id="kpi-list-price-bs" class="text-sm sm:text-base font-extrabold text-[#B22284] tabular-nums mt-0.5">
+                  Bs 154,404.00
+                </p>
+              </div>
+              <p id="kpi-list-detail" class="text-xs font-medium text-slate-500 mt-2">
+                300 m² × $42.89/m²
+              </p>
+            </div>
+
+            <!-- 2. PRECIO AL CONTADO CON DESCUENTO DEL 50% ESPECIFICADO -->
+            <div class="rounded-2xl border-2 border-[#B22284] bg-gradient-to-br from-[#B22284] to-[#0A4D94] text-white p-4 sm:p-5 shadow-md flex flex-col justify-between relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-white text-[#B22284] text-[11px] font-extrabold uppercase tracking-wide">
+                    2 · Precio al Contado
+                  </span>
+                  <span id="kpi-discount-pill" class="px-2 py-0.5 rounded-md bg-white/20 text-white text-[11px] font-extrabold">
+                    -50% DESC.
+                  </span>
+                </div>
+                <p id="kpi-cash-price" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums mt-2.5">
+                  $6,433.50
+                </p>
+                <p id="kpi-cash-price-bs" class="text-sm sm:text-base font-extrabold text-amber-200 tabular-nums mt-0.5">
+                  Bs 77,202.00
+                </p>
+              </div>
+              <p id="kpi-cash-savings" class="text-xs font-semibold text-white/95 mt-2">
+                Descuento del 50% aplicado (Ahorras $6,433.50 / Bs 77,202.00)
+              </p>
+            </div>
+
+            <!-- 3. CUOTA INICIAL OFICIAL (SOLO LECTURA) -->
+            <div class="rounded-2xl border-2 border-[#B22284]/35 bg-[#B22284]/[0.03] p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#B22284]/15 text-[#B22284] text-[11px] font-extrabold uppercase tracking-wide">
+                  3 · Cuota Inicial
+                </span>
+                <p id="kpi-down-payment" class="text-2xl sm:text-3xl font-extrabold text-[#B22284] tabular-nums mt-2.5">
+                  $110.00
+                </p>
+                <p id="kpi-down-payment-bs" class="text-sm sm:text-base font-extrabold text-[#0A4D94] tabular-nums mt-0.5">
+                  Bs 1,320.00
+                </p>
+              </div>
+              <p id="kpi-balance" class="text-xs font-semibold text-slate-600 mt-2">
+                Saldo: $12,757.00 (Bs 153,084.00)
+              </p>
+            </div>
+          </div>
+
+          <!-- TABLA DE PLANES A PLAZOS: DESDE 1 AÑO HASTA LOS 10 AÑOS (SIN CONTADO AQUÍ) -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-[#0A4D94]">
+                Planes de Pago a Plazos (Desde 1 Año hasta 10 Años)
+              </h3>
+              <span class="text-xs font-semibold text-[#B22284]">Cuotas mensuales en USD y Bs</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border-2 border-[#0A4D94]/20 bg-white">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-gradient-to-r from-[#0A4D94] to-[#B22284] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                    <th class="py-3 px-4">Plazo</th>
+                    <th class="py-3 px-3 text-center">Cuotas</th>
+                    <th class="py-3 px-4 text-right">Cuota Mensual (USD / Bs)</th>
+                    <th class="py-3 px-4 text-right hidden sm:table-cell">Total a Plazo (USD / Bs)</th>
+                    <th class="py-3 px-4 text-center">Seleccionar</th>
+                  </tr>
+                </thead>
+                <tbody id="installment-table-body" class="divide-y divide-slate-100 text-sm">
+                  <!-- Filas generadas dinámicamente desde 1 Año hasta 10 Años -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASO 4: RESUMEN FIJADO ABAJO ("COTIZACIÓN SELECCIONADA") -->
+        <section id="pinned-summary-section" aria-label="Resumen de Selección Fijada"
+          class="bg-white rounded-2xl shadow-lg border-2 border-[#B22284] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#B22284] to-[#0A4D94] text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+                ✓
+              </span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-[#0A4D94]">
+                  Selección Actual Fijada
+                </h2>
+                <p class="text-xs text-slate-500 font-medium">Resumen listo para presentar o enviar al cliente</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="saveCurrentQuoteToPinnedList()"
+                class="px-3.5 py-2 rounded-xl bg-[#0A4D94] hover:bg-[#07386E] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                <span>+ Fijar en Lista</span>
+              </button>
+              <button type="button" onclick="copyCurrentQuoteToClipboard()"
+                class="px-3.5 py-2 rounded-xl bg-[#B22284] hover:bg-[#8E1968] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                <span id="copy-btn-text">Copiar para WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TEXTO DESCRIPTIVO FIJADO ABAJO -->
+          <div id="pinned-summary-narrative"
+            class="bg-gradient-to-r from-[#0A4D94]/[0.04] to-[#B22284]/[0.05] border border-[#0A4D94]/20 rounded-xl p-4 text-sm sm:text-base leading-relaxed text-slate-800">
+            <!-- Se actualiza dinámicamente -->
+          </div>
+
+          <!-- BLOQUES COMPACTOS DEL RESUMEN FIJADO -->
+          <div id="pinned-summary-badges" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+            <!-- Se actualiza dinámicamente -->
+          </div>
+
+          <!-- LISTA DE COTIZACIONES FIJADAS PARA COMPARAR -->
+          <div id="saved-quotes-container" class="hidden pt-3 border-t border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#B22284]">
+                Lotes Fijados en esta Sesión (<span id="saved-quotes-count">0</span>)
+              </p>
+              <button type="button" onclick="clearSavedQuotes()" class="text-xs font-semibold text-[#0A4D94] hover:text-[#B22284] underline">
+                Limpiar lista
+              </button>
+            </div>
+            <div id="saved-quotes-list" class="space-y-2">
+              <!-- Tarjetas fijadas persistentes -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: CALCULADORA BÁSICA EN ROSADO Y AZUL INTEGRADA EN CADA PROYECTO -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-md border-2 border-[#0A4D94]/20 overflow-hidden">
+          <!-- Cabecera de Calculadora en degradado Azul + Rosado -->
+          <div class="bg-gradient-to-r from-[#0A4D94] to-[#B22284] text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="10" x2="8" y2="10.01" />
+                <line x1="12" y1="10" x2="12" y2="10.01" />
+                <line x1="16" y1="10" x2="16" y2="10.01" />
+                <line x1="8" y1="14" x2="8" y2="14.01" />
+                <line x1="12" y1="14" x2="12" y2="14.01" />
+                <line x1="16" y1="14" x2="16" y2="14.01" />
+                <line x1="8" y1="18" x2="8" y2="18.01" />
+                <line x1="12" y1="18" x2="12" y2="18.01" />
+                <line x1="16" y1="18" x2="16" y2="18.01" />
+              </svg>
+              <h2 class="text-sm font-extrabold tracking-wide">Calculadora Rápida</h2>
+            </div>
+            <span id="calc-project-tag" class="text-[11px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full text-white truncate max-w-[140px]">
+              El Pahuichi
+            </span>
+          </div>
+
+          <div class="p-4 space-y-3">
+            <!-- Pantalla de la calculadora limpia en blanco/azul -->
+            <div class="bg-slate-50 rounded-xl p-3.5 text-right border-2 border-[#0A4D94]/20 shadow-inner">
+              <div id="calc-history" class="text-xs text-slate-400 h-4 truncate tabular-nums"></div>
+              <div id="calc-expression" class="text-sm text-[#B22284] h-5 truncate tabular-nums font-bold mt-0.5"></div>
+              <div id="calc-display" class="text-3xl font-extrabold text-[#0A4D94] tabular-nums tracking-tight truncate mt-1">0</div>
+            </div>
+
+            <!-- Botón único de integración directa con Metros Cuadrados -->
+            <div>
+              <button type="button" onclick="sendCalcToSqm()"
+                class="w-full py-2 px-3 rounded-xl bg-[#0A4D94]/10 hover:bg-[#0A4D94] text-[#0A4D94] hover:text-white border border-[#0A4D94]/30 text-xs font-extrabold transition">
+                Pasar resultado a Metros Cuadrados (m²)
+              </button>
+            </div>
+
+            <!-- Teclado de la Calculadora (C, (, ), ⌫, %, ÷, ×, −, +, =, dígitos y punto) -->
+            <div class="grid grid-cols-4 gap-2">
+              <!-- Fila 1 -->
+              <button type="button" onclick="calcClear()"
+                class="calc-btn py-3 rounded-xl bg-[#B22284] hover:bg-[#8E1968] text-white font-extrabold text-sm shadow-sm">
+                C
+              </button>
+              <button type="button" onclick="calcAppend('(')"
+                class="calc-btn py-3 rounded-xl bg-[#0A4D94]/10 hover:bg-[#0A4D94]/20 text-[#0A4D94] font-extrabold text-base">
+                (
+              </button>
+              <button type="button" onclick="calcAppend(')')"
+                class="calc-btn py-3 rounded-xl bg-[#0A4D94]/10 hover:bg-[#0A4D94]/20 text-[#0A4D94] font-extrabold text-base">
+                )
+              </button>
+              <button type="button" onclick="calcBackspace()"
+                class="calc-btn py-3 rounded-xl bg-[#0A4D94]/10 hover:bg-[#0A4D94]/20 text-[#0A4D94] font-extrabold text-sm" title="Borrar último">
+                ⌫
+              </button>
+
+              <!-- Fila 2 -->
+              <button type="button" onclick="calcAppend('7')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                7
+              </button>
+              <button type="button" onclick="calcAppend('8')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                8
+              </button>
+              <button type="button" onclick="calcAppend('9')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                9
+              </button>
+              <button type="button" onclick="calcAppend('/')"
+                class="calc-btn py-3 rounded-xl bg-[#0A4D94] hover:bg-[#07386E] text-white font-extrabold text-lg">
+                ÷
+              </button>
+
+              <!-- Fila 3 -->
+              <button type="button" onclick="calcAppend('4')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                4
+              </button>
+              <button type="button" onclick="calcAppend('5')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                5
+              </button>
+              <button type="button" onclick="calcAppend('6')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                6
+              </button>
+              <button type="button" onclick="calcAppend('*')"
+                class="calc-btn py-3 rounded-xl bg-[#0A4D94] hover:bg-[#07386E] text-white font-extrabold text-lg">
+                ×
+              </button>
+
+              <!-- Fila 4 -->
+              <button type="button" onclick="calcAppend('1')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                1
+              </button>
+              <button type="button" onclick="calcAppend('2')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                2
+              </button>
+              <button type="button" onclick="calcAppend('3')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                3
+              </button>
+              <button type="button" onclick="calcAppend('-')"
+                class="calc-btn py-3 rounded-xl bg-[#0A4D94] hover:bg-[#07386E] text-white font-extrabold text-lg">
+                −
+              </button>
+
+              <!-- Fila 5 -->
+              <button type="button" onclick="calcAppend('0')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-lg tabular-nums">
+                0
+              </button>
+              <button type="button" onclick="calcAppend('.')"
+                class="calc-btn py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-extrabold text-lg">
+                .
+              </button>
+              <button type="button" onclick="calcAppend('%')"
+                class="calc-btn py-3 rounded-xl bg-[#B22284]/15 hover:bg-[#B22284]/25 text-[#B22284] font-extrabold text-base">
+                %
+              </button>
+              <button type="button" onclick="calcAppend('+')"
+                class="calc-btn py-3 rounded-xl bg-[#0A4D94] hover:bg-[#07386E] text-white font-extrabold text-lg">
+                +
+              </button>
+
+              <!-- Fila 6: Igual ocupa todo el ancho con degradado rosado/azul -->
+              <button type="button" onclick="calcEvaluate()"
+                class="calc-btn col-span-4 py-3.5 rounded-xl bg-gradient-to-r from-[#B22284] to-[#0A4D94] hover:opacity-95 text-white font-extrabold text-lg shadow-sm">
+                = Calcular
+              </button>
+            </div>
+
+            <p class="text-[11px] text-slate-500 text-center">
+              Soporta paréntesis <code class="text-[#0A4D94] font-bold">( )</code>, porcentajes <code class="text-[#B22284] font-bold">%</code> y teclado numérico.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- NOTIFICACIÓN TOAST NO INTRUSIVA -->
+  <div id="toast-banner"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-gradient-to-r from-[#0A4D94] to-[#B22284] text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+    <span id="toast-message">Acción completada</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BASE DE DATOS OFICIAL EXACTA (Precios 2026_3.xlsx - El Pahuichi)
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        id: "urubo",
+        name: "La Nueva Gran Ciudad del Urubó",
+        shortName: "Nueva Gran Ciudad del Urubó",
+        subtitle: "Etapa 1 y Etapa 2 · 300 m²",
+        hasStages: true,
+        discountCash: 0.50,
+        stages: {
+          etapa1: {
+            label: "Etapa 1",
+            categories: [
+              { code: "O", color: "#F2F2F2", textDark: true,  priceSqm: 42.89, refSqm: 300, refDownPayment: 110 },
+              { code: "P", color: "#7030A0", textDark: false, priceSqm: 39.00, refSqm: 300, refDownPayment: 100 },
+              { code: "Q", color: "#ED7D31", textDark: false, priceSqm: 29.77, refSqm: 300, refDownPayment: 75 },
+              { code: "A", color: "#00B050", textDark: false, priceSqm: 19.04, refSqm: 300, refDownPayment: 50 },
+              { code: "B", color: "#DABCC5", textDark: true,  priceSqm: 14.13, refSqm: 300, refDownPayment: 50 }
+            ]
+          },
+          etapa2: {
+            label: "Etapa 2",
+            categories: [
+              { code: "P",  color: "#7030A0", textDark: false, priceSqm: 36.43, refSqm: 300, refDownPayment: 95 },
+              { code: "Q",  color: "#ED7D31", textDark: false, priceSqm: 27.00, refSqm: 300, refDownPayment: 70 },
+              { code: "X",  color: "#FFFF00", textDark: true,  priceSqm: 23.24, refSqm: 300, refDownPayment: 60 },
+              { code: "A1", color: "#92D050", textDark: true,  priceSqm: 19.04, refSqm: 300, refDownPayment: 50 },
+              { code: "A",  color: "#00B050", textDark: false, priceSqm: 17.10, refSqm: 300, refDownPayment: 50 },
+              { code: "B",  color: "#DABCC5", textDark: true,  priceSqm: 11.93, refSqm: 300, refDownPayment: 50 }
+            ]
+          }
+        }
+      },
+      {
+        id: "divino_nino",
+        name: "Divino Niño",
+        shortName: "Divino Niño",
+        subtitle: "9 Categorías · 240 m² y 800 m²",
+        hasStages: false,
+        discountCash: 0.496, // Factor oficial exacto del Excel (49.6%)
+        categories: [
+          { code: "O", color: "#9CC2E5", textDark: true,  priceSqm: 97.32,  refSqm: 800, refDownPayment: 2000 },
+          { code: "P", color: "#7030A0", textDark: false, priceSqm: 103.76, refSqm: 800, refDownPayment: 2000 },
+          { code: "H", color: "#333F4F", textDark: false, priceSqm: 89.99,  refSqm: 800, refDownPayment: 0 },
+          { code: "F", color: "#00B0F0", textDark: false, priceSqm: 84.48,  refSqm: 800, refDownPayment: 0 },
+          { code: "Q", color: "#ED7D31", textDark: false, priceSqm: 77.13,  refSqm: 240, refDownPayment: 0 },
+          { code: "X", color: "#FFFF00", textDark: true,  priceSqm: 66.11,  refSqm: 240, refDownPayment: 0 },
+          { code: "A", color: "#00B050", textDark: false, priceSqm: 53.27,  refSqm: 240, refDownPayment: 0 },
+          { code: "B", color: "#DABCC5", textDark: true,  priceSqm: 43.52,  refSqm: 240, refDownPayment: 0 },
+          { code: "C", color: "#744522", textDark: false, priceSqm: 34.35,  refSqm: 240, refDownPayment: 0 }
+        ]
+      },
+      {
+        id: "san_jose",
+        name: "San José de Obrero",
+        shortName: "San José de Obrero",
+        subtitle: "6 Categorías · Ref. 300 m²",
+        hasStages: false,
+        discountCash: 0.50,
+        categories: [
+          { code: "P", color: "#7030A0", textDark: false, priceSqm: 77.47, refSqm: 300, refDownPayment: 200 },
+          { code: "F", color: "#00B0F0", textDark: false, priceSqm: 68.87, refSqm: 300, refDownPayment: 175 },
+          { code: "Q", color: "#ED7D31", textDark: false, priceSqm: 56.81, refSqm: 300, refDownPayment: 145 },
+          { code: "X", color: "#FFFF00", textDark: true,  priceSqm: 37.88, refSqm: 300, refDownPayment: 95 },
+          { code: "A", color: "#00B050", textDark: false, priceSqm: 29.27, refSqm: 300, refDownPayment: 75 },
+          { code: "B", color: "#DABCC5", textDark: true,  priceSqm: 25.82, refSqm: 300, refDownPayment: 65 }
+        ]
+      },
+      {
+        id: "san_francisco",
+        name: "San Francisco",
+        shortName: "San Francisco",
+        subtitle: "4 Categorías · Ref. 300 m²",
+        hasStages: false,
+        discountCash: 0.50,
+        categories: [
+          { code: "P", color: "#7030A0", textDark: false, priceSqm: 60.26, refSqm: 300, refDownPayment: 150 },
+          { code: "Q", color: "#ED7D31", textDark: false, priceSqm: 49.93, refSqm: 300, refDownPayment: 125 },
+          { code: "A", color: "#00B050", textDark: false, priceSqm: 39.60, refSqm: 300, refDownPayment: 100 },
+          { code: "B", color: "#DABCC5", textDark: true,  priceSqm: 30.99, refSqm: 300, refDownPayment: 80 }
+        ]
+      },
+      {
+        id: "pentaguazu",
+        name: "Pentaguazú I - Fase II",
+        shortName: "Pentaguazú I - Fase II",
+        subtitle: "4 Categorías · Ref. 300 m²",
+        hasStages: false,
+        discountCash: 0.50,
+        categories: [
+          { code: "P", color: "#7030A0", textDark: false, priceSqm: 77.47, refSqm: 300, refDownPayment: 200 },
+          { code: "F", color: "#00B0F0", textDark: false, priceSqm: 68.87, refSqm: 300, refDownPayment: 175 },
+          { code: "Q", color: "#ED7D31", textDark: false, priceSqm: 60.26, refSqm: 300, refDownPayment: 150 },
+          { code: "A", color: "#00B050", textDark: false, priceSqm: 39.60, refSqm: 300, refDownPayment: 100 }
+        ]
+      }
+    ];
+
+    // Tabla oficial de factores de plazo ordenados DESDE EL 1ER AÑO HASTA 10 AÑOS
+    const INSTALLMENT_PLANS = [
+      { years: 1,  months: 12,  factor: 0.315 },
+      { years: 2,  months: 24,  factor: 0.280 },
+      { years: 3,  months: 36,  factor: 0.245 },
+      { years: 4,  months: 48,  factor: 0.210 },
+      { years: 5,  months: 60,  factor: 0.175 },
+      { years: 6,  months: 72,  factor: 0.140 },
+      { years: 7,  months: 84,  factor: 0.105 },
+      { years: 8,  months: 96,  factor: 0.070 },
+      { years: 9,  months: 108, factor: 0.035 },
+      { years: 10, months: 120, factor: 0.000 }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    let state = {
+      projectId: "urubo",
+      uruboStage: "etapa1",
+      categoryCode: "O",
+      sqm: 300,
+      exchangeRate: 12,
+      selectedPlan: "1", // Inicia seleccionado en el 1er Año (1 a 10)
+      savedQuotes: []
+    };
+
+    let calcState = {
+      expression: "",
+      lastResult: "0",
+      justEvaluated: false
+    };
+
+    // =========================================================================
+    // 3. UTILIDADES DE FORMATO Y CÁLCULO
+    // =========================================================================
+    function formatUSD(amount) {
+      const safeNum = Number.isFinite(amount) ? amount : 0;
+      return "$" + safeNum.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatBS(amountUSD) {
+      const rate = Math.max(0, parseFloat(state.exchangeRate) || 0);
+      const safeBs = (Number.isFinite(amountUSD) ? amountUSD : 0) * rate;
+      return "Bs " + safeBs.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getActiveProject() {
+      return PROJECTS_DATA.find(p => p.id === state.projectId) || PROJECTS_DATA[0];
+    }
+
+    function getActiveCategories() {
+      const proj = getActiveProject();
+      if (proj.hasStages) {
+        return proj.stages[state.uruboStage].categories;
+      }
+      return proj.categories;
+    }
+
+    function getActiveCategory() {
+      const cats = getActiveCategories();
+      return cats.find(c => c.code === state.categoryCode) || cats[0];
+    }
+
+    function calculateQuote() {
+      const proj = getActiveProject();
+      const cat = getActiveCategory();
+      const sqm = Math.max(0, parseFloat(state.sqm) || 0);
+      const downPayment = cat.refDownPayment; // Cuota inicial fija oficial de la categoría
+
+      const listPrice = cat.priceSqm * sqm;
+      const cashPrice = listPrice * (1 - proj.discountCash);
+      const cashSavings = listPrice - cashPrice;
+      const netBalance = Math.max(0, listPrice - downPayment);
+
+      const plans = INSTALLMENT_PLANS.map(plan => {
+        const financedTotal = netBalance * (1 - plan.factor);
+        const monthlyPayment = financedTotal / plan.months;
+        return {
+          ...plan,
+          monthlyPayment,
+          totalCredit: downPayment + financedTotal
+        };
+      });
+
+      return {
+        project: proj,
+        stageLabel: proj.hasStages ? proj.stages[state.uruboStage].label : null,
+        category: cat,
+        sqm,
+        listPrice,
+        downPayment,
+        netBalance,
+        cashPrice,
+        cashSavings,
+        plans
+      };
+    }
+
+    // =========================================================================
+    // 4. RENDERIZADO DE UI
+    // =========================================================================
+    function renderProjectCards() {
+      const container = document.getElementById("project-grid");
+      container.innerHTML = PROJECTS_DATA.map((proj) => {
+        const isSelected = proj.id === state.projectId;
+
+        return `
+          <button type="button" onclick="selectProject('${proj.id}')"
+            class="project-card text-center rounded-2xl px-4 py-6 border-2 flex items-center justify-center min-h-[104px] relative overflow-hidden ${
+              isSelected
+                ? "bg-gradient-to-br from-[#0A4D94] to-[#B22284] text-white border-[#B22284] shadow-lg ring-4 ring-[#B22284]/20"
+                : "bg-white text-[#0A4D94] border-[#0A4D94]/25 hover:border-[#B22284] shadow-sm"
+            }">
+            <span class="font-extrabold text-sm sm:text-base leading-snug tracking-tight ${
+              isSelected ? "text-white" : "text-[#0A4D94]"
+            }">
+              ${proj.shortName}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderStageBar() {
+      const proj = getActiveProject();
+      const bar = document.getElementById("stage-selector-bar");
+      if (!proj.hasStages) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+
+      const btn1 = document.getElementById("btn-etapa-1");
+      const btn2 = document.getElementById("btn-etapa-2");
+
+      if (state.uruboStage === "etapa1") {
+        btn1.className = "px-5 py-2.5 rounded-lg text-sm font-extrabold bg-gradient-to-r from-[#B22284] to-[#0A4D94] text-white shadow-sm transition-all";
+        btn2.className = "px-5 py-2.5 rounded-lg text-sm font-bold text-[#0A4D94] hover:text-[#B22284] transition-all";
+      } else {
+        btn2.className = "px-5 py-2.5 rounded-lg text-sm font-extrabold bg-gradient-to-r from-[#B22284] to-[#0A4D94] text-white shadow-sm transition-all";
+        btn1.className = "px-5 py-2.5 rounded-lg text-sm font-bold text-[#0A4D94] hover:text-[#B22284] transition-all";
+      }
+    }
+
+    function renderCategoryButtons() {
+      const cats = getActiveCategories();
+      const activeCat = getActiveCategory();
+      const container = document.getElementById("category-buttons");
+      document.getElementById("category-count-label").textContent = `${cats.length} categorías disponibles`;
+
+      container.innerHTML = cats.map(cat => {
+        const isSelected = cat.code === activeCat.code;
+        const textColorClass = cat.textDark ? "text-slate-950" : "text-white";
+        const borderStyle = cat.code === "O" && cat.color === "#F2F2F2"
+          ? "border-slate-300"
+          : "border-black/15";
+
+        return `
+          <button type="button" onclick="selectCategory('${cat.code}')"
+            style="background-color: ${cat.color};"
+            class="relative rounded-xl px-4 py-5 text-center border-2 transition-all flex items-center justify-center min-h-[72px] ${borderStyle} ${
+              isSelected
+                ? "ring-4 ring-[#B22284]/45 scale-[1.02] shadow-md"
+                : "opacity-95 hover:opacity-100 hover:scale-[1.01]"
+            }">
+            <span class="text-2xl font-black tracking-tight ${textColorClass}">
+              ${cat.code}
+            </span>
+            ${isSelected ? `
+              <span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#0A4D94] text-white flex items-center justify-center text-[11px] font-bold shadow">
+                ✓
+              </span>
+            ` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderQuoteBreakdown() {
+      const q = calculateQuote();
+      const rate = Math.max(0, parseFloat(state.exchangeRate) || 0);
+
+      const fullProjectName = q.stageLabel
+        ? `${q.project.name} — ${q.stageLabel}`
+        : q.project.name;
+      document.getElementById("active-project-heading").textContent = fullProjectName;
+      document.getElementById("calc-project-tag").textContent = q.project.shortName;
+
+      const discountPct = (q.project.discountCash * 100).toFixed(1).replace(".0", "");
+      document.getElementById("discount-badge").textContent = `Descuento Contado: ${discountPct}%`;
+      document.getElementById("exchange-rate-badge").textContent = `Cotización en USD y Bs (TC: Bs ${rate.toFixed(2)})`;
+
+      // Cuadro de solo lectura al lado de Metros Cuadrados (sin referencia adicional)
+      document.getElementById("readonly-price-sqm").textContent = formatUSD(q.category.priceSqm);
+      document.getElementById("readonly-price-sqm-bs").textContent = `${formatBS(q.category.priceSqm)} / m²`;
+
+      // Bloque de 3 Precios Principales (USD + Bolivianos debajo):
+      // 1) Precio en Lista
+      document.getElementById("kpi-list-price").textContent = formatUSD(q.listPrice);
+      document.getElementById("kpi-list-price-bs").textContent = formatBS(q.listPrice);
+      document.getElementById("kpi-list-detail").textContent = `${q.sqm} m² × ${formatUSD(q.category.priceSqm)}/m²`;
+
+      // 2) Precio al Contado con descuento del 50% (o 49.6% en Divino Niño)
+      document.getElementById("kpi-discount-pill").textContent = `-${discountPct}% DESC.`;
+      document.getElementById("kpi-cash-price").textContent = formatUSD(q.cashPrice);
+      document.getElementById("kpi-cash-price-bs").textContent = formatBS(q.cashPrice);
+      document.getElementById("kpi-cash-savings").textContent = `Descuento del ${discountPct}% (Ahorras ${formatUSD(q.cashSavings)} / ${formatBS(q.cashSavings)})`;
+
+      // 3) Cuota Inicial Oficial
+      document.getElementById("kpi-down-payment").textContent = formatUSD(q.downPayment);
+      document.getElementById("kpi-down-payment-bs").textContent = formatBS(q.downPayment);
+      document.getElementById("kpi-balance").textContent = `Saldo: ${formatUSD(q.netBalance)} (${formatBS(q.netBalance)})`;
+
+      // Tabla de Planes de Pago a Plazos (Desde el 1er Año hasta 10 Años — USD y Bs debajo)
+      const tbody = document.getElementById("installment-table-body");
+      tbody.innerHTML = q.plans.map(plan => {
+        const isSelected = String(state.selectedPlan) === String(plan.years);
+        return `
+          <tr onclick="selectPaymentPlan('${plan.years}')"
+            class="cursor-pointer transition-colors ${
+              isSelected
+                ? "bg-[#B22284]/[0.08] font-semibold"
+                : "hover:bg-[#0A4D94]/[0.04]"
+            }">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full ${isSelected ? "bg-[#B22284]" : "bg-[#0A4D94]/30"}"></span>
+                <span class="font-extrabold ${isSelected ? "text-[#B22284]" : "text-[#0A4D94]"}">
+                  ${plan.years === 1 ? "1 Año" : `${plan.years} Años`}
+                </span>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-center text-slate-600 font-medium tabular-nums">
+              ${plan.months} meses
+            </td>
+            <td class="py-3 px-4 text-right tabular-nums">
+              <div class="font-extrabold text-base ${isSelected ? "text-[#B22284]" : "text-[#0A4D94]"}">
+                ${formatUSD(plan.monthlyPayment)}<span class="text-xs font-normal text-slate-500">/mes</span>
+              </div>
+              <div class="text-xs font-extrabold ${isSelected ? "text-[#0A4D94]" : "text-[#B22284]"}">
+                ${formatBS(plan.monthlyPayment)}<span class="font-normal text-slate-500">/mes</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right tabular-nums hidden sm:table-cell">
+              <div class="font-semibold text-slate-700">${formatUSD(plan.totalCredit)}</div>
+              <div class="text-xs font-bold text-[#B22284]">${formatBS(plan.totalCredit)}</div>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold transition ${
+                isSelected
+                  ? "bg-gradient-to-r from-[#B22284] to-[#0A4D94] text-white shadow-sm"
+                  : "bg-[#0A4D94]/10 text-[#0A4D94] hover:bg-[#B22284] hover:text-white"
+              }">
+                ${isSelected ? "✓ Elegido" : "Elegir"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      renderPinnedSummary(q, discountPct);
+    }
+
+    function renderPinnedSummary(q, discountPct) {
+      const fullProjectName = q.stageLabel
+        ? `${q.project.name} (${q.stageLabel})`
+        : q.project.name;
+
+      const chosenPlanObj = q.plans.find(p => String(p.years) === String(state.selectedPlan)) || q.plans[0];
+      const planLabel = chosenPlanObj.years === 1 ? "1 Año (12 cuotas)" : `${chosenPlanObj.years} Años (${chosenPlanObj.months} cuotas)`;
+
+      const narrativeEl = document.getElementById("pinned-summary-narrative");
+      narrativeEl.innerHTML = `
+        Escogiste el proyecto <strong class="text-[#0A4D94]">${fullProjectName}</strong>,
+        Categoría <span class="inline-flex items-center px-2.5 py-0.5 rounded-md font-extrabold text-xs mx-0.5 shadow-sm"
+          style="background-color:${q.category.color}; color:${q.category.textDark ? "#0f172a" : "#ffffff"};">
+          ${q.category.code}
+        </span>
+        de <strong class="text-[#0A4D94] tabular-nums">${q.sqm} m²</strong>,
+        con Precio al Contado (Desc. ${discountPct}%) de <strong class="text-[#B22284] tabular-nums">${formatUSD(q.cashPrice)}</strong> (<span class="text-[#0A4D94] font-bold tabular-nums">${formatBS(q.cashPrice)}</span>),
+        plan seleccionado a <strong class="text-[#B22284]">${planLabel}</strong> con Precio Total a pagar de
+        <strong class="text-slate-900 tabular-nums">${formatUSD(chosenPlanObj.totalCredit)}</strong> (<span class="text-[#B22284] font-bold tabular-nums">${formatBS(chosenPlanObj.totalCredit)}</span>),
+        Cuota Inicial de <strong class="text-[#0A4D94] tabular-nums">${formatUSD(q.downPayment)}</strong> (<span class="text-[#B22284] font-bold tabular-nums">${formatBS(q.downPayment)}</span>)
+        y cuota mensual de
+        <strong class="text-[#0A4D94] tabular-nums">${formatUSD(chosenPlanObj.monthlyPayment)}/mes</strong> (<span class="text-[#B22284] font-bold tabular-nums">${formatBS(chosenPlanObj.monthlyPayment)}/mes</span>).
+      `;
+
+      const badgesEl = document.getElementById("pinned-summary-badges");
+      badgesEl.innerHTML = `
+        <div class="bg-[#0A4D94]/[0.05] border border-[#0A4D94]/20 rounded-xl p-2.5">
+          <p class="text-[11px] font-semibold text-slate-500">Categoría / m²</p>
+          <p class="font-extrabold text-[#0A4D94] mt-0.5">${q.category.code} · ${q.sqm} m²</p>
+        </div>
+        <div class="bg-[#B22284]/[0.07] border border-[#B22284]/25 rounded-xl p-2.5">
+          <p class="text-[11px] font-semibold text-[#B22284]">Contado (-${discountPct}%)</p>
+          <p class="font-extrabold text-[#B22284] tabular-nums mt-0.5">${formatUSD(q.cashPrice)}</p>
+          <p class="text-[11px] font-bold text-[#0A4D94] tabular-nums">${formatBS(q.cashPrice)}</p>
+        </div>
+        <div class="bg-[#0A4D94]/[0.05] border border-[#0A4D94]/20 rounded-xl p-2.5">
+          <p class="text-[11px] font-semibold text-slate-500">Total Plazo (${chosenPlanObj.years} ${chosenPlanObj.years === 1 ? "Año" : "Años"})</p>
+          <p class="font-extrabold text-[#0A4D94] tabular-nums mt-0.5">${formatUSD(chosenPlanObj.totalCredit)}</p>
+          <p class="text-[11px] font-bold text-[#B22284] tabular-nums">${formatBS(chosenPlanObj.totalCredit)}</p>
+        </div>
+        <div class="bg-[#0A4D94]/[0.05] border border-[#0A4D94]/20 rounded-xl p-2.5">
+          <p class="text-[11px] font-semibold text-slate-500">Cuota Inicial</p>
+          <p class="font-extrabold text-[#0A4D94] tabular-nums mt-0.5">${formatUSD(q.downPayment)}</p>
+          <p class="text-[11px] font-bold text-[#B22284] tabular-nums">${formatBS(q.downPayment)}</p>
+        </div>
+        <div class="bg-gradient-to-r from-[#0A4D94] to-[#B22284] text-white rounded-xl p-2.5 col-span-2 sm:col-span-1 shadow-sm">
+          <p class="text-[11px] font-semibold text-white/85">Cuota Mensual</p>
+          <p class="font-extrabold text-white tabular-nums mt-0.5">${formatUSD(chosenPlanObj.monthlyPayment)}/mes</p>
+          <p class="text-[11px] font-extrabold text-amber-200 tabular-nums">${formatBS(chosenPlanObj.monthlyPayment)}/mes</p>
+        </div>
+      `;
+    }
+
+    function renderSavedQuotes() {
+      const container = document.getElementById("saved-quotes-container");
+      const listEl = document.getElementById("saved-quotes-list");
+      const countEl = document.getElementById("saved-quotes-count");
+
+      if (state.savedQuotes.length === 0) {
+        container.classList.add("hidden");
+        return;
+      }
+
+      container.classList.remove("hidden");
+      countEl.textContent = state.savedQuotes.length;
+
+      listEl.innerHTML = state.savedQuotes.map((item, index) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0A4D94]/[0.04] border border-[#0A4D94]/20 rounded-xl px-3.5 py-2.5 text-xs">
+          <div class="space-y-0.5">
+            <p class="font-extrabold text-[#0A4D94]">
+              #${index + 1} · ${item.projectName} · ${item.categoryCode} (${item.sqm} m²)
+            </p>
+            <p class="text-slate-600 tabular-nums font-medium">
+              Contado (-${item.discountPct}%): <span class="text-[#B22284] font-bold">${formatUSD(item.cashPrice)} (${formatBS(item.cashPrice)})</span> ·
+              Total Plazo: <span class="text-slate-900 font-bold">${formatUSD(item.totalCredit)} (${formatBS(item.totalCredit)})</span> ·
+              Inicial: <span class="text-[#0A4D94] font-bold">${formatUSD(item.downPayment)} (${formatBS(item.downPayment)})</span> ·
+              Cuota: <span class="text-[#B22284] font-bold">${item.planSummary}</span>
+            </p>
+          </div>
+          <button type="button" onclick="removeSavedQuote(${item.id})"
+            class="self-end sm:self-center px-2.5 py-1 rounded-lg bg-[#B22284]/10 hover:bg-[#B22284] text-[#B22284] hover:text-white font-bold transition">
+            Quitar
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 5. ACCIONES E INTERACCIONES DEL COTIZADOR
+    // =========================================================================
+    function selectProject(projectId) {
+      state.projectId = projectId;
+      const cats = getActiveCategories();
+      const firstCat = cats[0];
+      state.categoryCode = firstCat.code;
+      state.sqm = firstCat.refSqm;
+
+      document.getElementById("input-sqm").value = state.sqm;
+      refreshAll();
+    }
+
+    function selectUruboStage(stageKey) {
+      state.uruboStage = stageKey;
+      const cats = getActiveCategories();
+      const firstCat = cats[0];
+      state.categoryCode = firstCat.code;
+      state.sqm = firstCat.refSqm;
+
+      document.getElementById("input-sqm").value = state.sqm;
+      refreshAll();
+    }
+
+    function selectCategory(code) {
+      state.categoryCode = code;
+      const cat = getActiveCategory();
+      state.sqm = cat.refSqm;
+
+      document.getElementById("input-sqm").value = state.sqm;
+      refreshAll();
+    }
+
+    function handleSqmChange(val) {
+      const parsed = parseFloat(val);
+      state.sqm = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+      renderQuoteBreakdown();
+    }
+
+    function handleExchangeRateChange(val) {
+      const parsed = parseFloat(val);
+      state.exchangeRate = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+      renderQuoteBreakdown();
+      renderSavedQuotes();
+    }
+
+    function setQuickSqm(size) {
+      state.sqm = size;
+      document.getElementById("input-sqm").value = size;
+      renderQuoteBreakdown();
+    }
+
+    function selectPaymentPlan(planKey) {
+      state.selectedPlan = planKey;
+      renderQuoteBreakdown();
+    }
+
+    function saveCurrentQuoteToPinnedList() {
+      const q = calculateQuote();
+      const fullProjectName = q.stageLabel ? `${q.project.name} (${q.stageLabel})` : q.project.name;
+      const discountPct = (q.project.discountCash * 100).toFixed(1).replace(".0", "");
+      const planObj = q.plans.find(p => String(p.years) === String(state.selectedPlan)) || q.plans[0];
+
+      state.savedQuotes.push({
+        id: Date.now(),
+        projectName: fullProjectName,
+        categoryCode: q.category.code,
+        sqm: q.sqm,
+        discountPct,
+        downPayment: q.downPayment,
+        cashPrice: q.cashPrice,
+        totalCredit: planObj.totalCredit,
+        planSummary: `${planObj.years} ${planObj.years === 1 ? "Año" : "Años"} (${formatUSD(planObj.monthlyPayment)} / ${formatBS(planObj.monthlyPayment)} mes)`
+      });
+
+      renderSavedQuotes();
+      showToast("Cotización fijada en la lista inferior");
+    }
+
+    function removeSavedQuote(id) {
+      state.savedQuotes = state.savedQuotes.filter(item => item.id !== id);
+      renderSavedQuotes();
+    }
+
+    function clearSavedQuotes() {
+      state.savedQuotes = [];
+      renderSavedQuotes();
+      showToast("Lista de comparación limpiada");
+    }
+
+    function copyCurrentQuoteToClipboard() {
+      const q = calculateQuote();
+      const fullProjectName = q.stageLabel ? `${q.project.name} (${q.stageLabel})` : q.project.name;
+      const discountPct = (q.project.discountCash * 100).toFixed(1).replace(".0", "");
+      const planObj = q.plans.find(p => String(p.years) === String(state.selectedPlan)) || q.plans[0];
+      const rate = Math.max(0, parseFloat(state.exchangeRate) || 0);
+
+      const text = [
+        `*COTIZACIÓN OFICIAL EL PAHUICHI 2026*`,
+        `• *Proyecto:* ${fullProjectName}`,
+        `• *Categoría:* ${q.category.code}`,
+        `• *Superficie:* ${q.sqm} m²`,
+        `• *Tipo de Cambio Ref.:* Bs ${rate.toFixed(2)} / USD`,
+        `• *Precio al Contado (Desc. ${discountPct}%):* *${formatUSD(q.cashPrice)}* (*${formatBS(q.cashPrice)}*)`,
+        `• *Plan Seleccionado:* ${planObj.years} ${planObj.years === 1 ? "Año" : "Años"} (${planObj.months} cuotas)`,
+        `• *Precio Total a Plazo:* ${formatUSD(planObj.totalCredit)} (${formatBS(planObj.totalCredit)})`,
+        `• *Cuota Inicial:* ${formatUSD(q.downPayment)} (${formatBS(q.downPayment)})`,
+        `• *Cuota Mensual:* *${formatUSD(planObj.monthlyPayment)}* / *${formatBS(planObj.monthlyPayment)}* al mes`,
+        `_Asesor: Lic. Henry Lopez · El Pahuichi — Líder Indiscutible_`
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Resumen copiado listo para pegar en WhatsApp");
+      } catch (e) {
+        showToast("No se pudo copiar automáticamente");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add("translate-y-20", "opacity-0");
+      }, 2600);
+    }
+
+    function refreshAll() {
+      renderProjectCards();
+      renderStageBar();
+      renderCategoryButtons();
+      renderQuoteBreakdown();
+    }
+
+    // =========================================================================
+    // 6. CALCULADORA BÁSICA INTEGRADA (+, −, ×, ÷, %, PARÉNTESIS)
+    // =========================================================================
+    function updateCalcUI() {
+      const exprEl = document.getElementById("calc-expression");
+      const dispEl = document.getElementById("calc-display");
+
+      const prettyExpr = calcState.expression
+        .replace(/\*/g, "×")
+        .replace(/\//g, "÷")
+        .replace(/-/g, "−");
+
+      exprEl.textContent = prettyExpr;
+      dispEl.textContent = calcState.expression ? prettyExpr : calcState.lastResult;
+    }
+
+    function calcAppend(token) {
+      const operators = ["+", "-", "*", "/"];
+
+      if (calcState.justEvaluated) {
+        if (operators.includes(token) || token === "%") {
+          calcState.expression = String(calcState.lastResult);
+        } else {
+          calcState.expression = "";
+        }
+        calcState.justEvaluated = false;
+      }
+
+      const lastChar = calcState.expression.slice(-1);
+      if (operators.includes(token) && operators.includes(lastChar)) {
+        calcState.expression = calcState.expression.slice(0, -1) + token;
+        updateCalcUI();
+        return;
+      }
+
+      if (token === "(" && /[0-9)%]$/.test(lastChar)) {
+        calcState.expression += "*(";
+      } else {
+        calcState.expression += token;
+      }
+
+      updateCalcUI();
+    }
+
+    function calcBackspace() {
+      if (calcState.justEvaluated) {
+        calcState.justEvaluated = false;
+      }
+      calcState.expression = calcState.expression.slice(0, -1);
+      updateCalcUI();
+    }
+
+    function calcClear() {
+      calcState.expression = "";
+      calcState.lastResult = "0";
+      calcState.justEvaluated = false;
+      document.getElementById("calc-history").textContent = "";
+      updateCalcUI();
+    }
+
+    function sanitizeAndParseMath(rawExpr) {
+      if (!rawExpr || !rawExpr.trim()) return 0;
+
+      if (!/^[0-9+\-*/().%\s]+$/.test(rawExpr)) {
+        throw new Error("Expresión inválida");
+      }
+
+      let processed = rawExpr.replace(
+        /(\d+(?:\.\d+)?|\([^()]+\))\s*([+\-])\s*(\d+(?:\.\d+)?)%/g,
+        "($1 $2 ($1 * ($3 / 100)))"
+      );
+      processed = processed.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
+
+      const fn = new Function(`"use strict"; return (${processed});`);
+      const result = fn();
+
+      if (!Number.isFinite(result)) {
+        throw new Error("División por cero");
+      }
+      return Math.round(result * 1000000) / 1000000;
+    }
+
+    function calcEvaluate() {
+      if (!calcState.expression) return;
+      try {
+        const prettyExpr = calcState.expression
+          .replace(/\*/g, "×")
+          .replace(/\//g, "÷")
+          .replace(/-/g, "−");
+
+        const result = sanitizeAndParseMath(calcState.expression);
+        document.getElementById("calc-history").textContent = `${prettyExpr} =`;
+        calcState.lastResult = String(result);
+        calcState.expression = "";
+        calcState.justEvaluated = true;
+        updateCalcUI();
+      } catch (err) {
+        document.getElementById("calc-history").textContent = "Error de sintaxis";
+        calcState.lastResult = "Error";
+        calcState.expression = "";
+        calcState.justEvaluated = true;
+        updateCalcUI();
+      }
+    }
+
+    function getCurrentCalcNumericValue() {
+      if (calcState.expression) {
+        try {
+          return sanitizeAndParseMath(calcState.expression);
+        } catch (e) {
+          return NaN;
+        }
+      }
+      return parseFloat(calcState.lastResult);
+    }
+
+    function sendCalcToSqm() {
+      const val = getCurrentCalcNumericValue();
+      if (!Number.isFinite(val) || val <= 0) {
+        showToast("Calcula un valor mayor a 0 para pasar a m²");
+        return;
+      }
+      setQuickSqm(Math.round(val * 100) / 100);
+      showToast(`Superficie actualizada a ${state.sqm} m²`);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+
+      if (/^[0-9+\-*/().%]$/.test(e.key)) {
+        e.preventDefault();
+        calcAppend(e.key);
+      } else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        calcEvaluate();
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        calcBackspace();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        calcClear();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      refreshAll();
+      updateCalcUI();
+    });
+  </script>
+</body>
+</html>
